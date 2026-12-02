@@ -1,3 +1,4 @@
+
 import cards.*;
 import enums.Color;
 import java.util.Stack;
@@ -51,11 +52,11 @@ public class Deck {
         }
     }
 
-    public Card drawCard() {
+    public Card takeCard() {
        return drawDeck.pop();
     }
 
-    public void playCard(Card card) {
+    public void pushCard(Card card) {
         discardDeck.push(card);
     }
 

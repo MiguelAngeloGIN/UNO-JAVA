@@ -26,20 +26,14 @@ public class Player {
     }
 
 
-    public void hasPlayableCards(Card top) {
+    public ArrayList<Card> hasPlayableCards(Card top) {
         playableCards.clear();
         for(Card card : this.cards){
             if (card.canPlay(top)){
                 playableCards.add(card);
             }
         }
-    }
-
-    public Card chooseCard(Card card){
-        if(this.cards.contains(card)){
-            return card;
-        }
-        return null;
+        return playableCards;
     }
 
     public void removeCard(Card card){

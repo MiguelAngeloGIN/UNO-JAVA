@@ -1,11 +1,10 @@
 ### IntelliJ IDEA ###
 .idea/
-desktop.ini
 *.iml
+desktop.ini
 out/
 !**/src/main/**/out/
 !**/src/test/**/out/
-.kotlin
 
 ### Eclipse ###
 .apt_generated
@@ -31,3 +30,9 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+
+### Maven ###
+target/
+
+### Logs ###
+*.log
