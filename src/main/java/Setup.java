@@ -7,8 +7,8 @@ public class Setup {
         return totalPlayers >= 2 && totalPlayers <= 10;
     }
 
-    public Player createPlayer(String Name){
-        return new Player(Name);
+    public Player createPlayer(String name, String avatar){
+        return new Player(name, avatar);
     }
 
     public ArrayList<Player> createPlayers(int totalPlayers){
@@ -21,7 +21,7 @@ public class Setup {
 
         for (int i = 0; i < totalPlayers; i++){
 
-            players.add(createPlayer(name.getText()));
+            //players.add(createPlayer(name.getText()));
         }
         return players;
     }

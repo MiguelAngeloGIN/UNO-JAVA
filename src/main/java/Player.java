@@ -4,16 +4,19 @@ import java.util.ArrayList;
 
 public class Player {
     private final String name;
+    private final String avatar;
     private final ArrayList<Card> cards = new ArrayList<Card>();
     private final ArrayList<Card> playableCards = new ArrayList<Card>();
 
-    Player(String name){
+    public Player(String name,  String avatar) {
         this.name = name;
+        this.avatar = avatar;
     }
 
     public String getName() {
         return name;
     }
+    public String getAvatar() {return avatar;}
     public ArrayList<Card> getCards(){
         return new ArrayList<>(cards);
     }
@@ -21,8 +24,13 @@ public class Player {
         return new ArrayList<>(this.playableCards);
     }
 
+
     public void clearCards(){
         cards.clear();
+    }
+
+    public boolean hasCards(){
+        return !cards.isEmpty();
     }
 
 
@@ -33,7 +41,7 @@ public class Player {
                 playableCards.add(card);
             }
         }
-        return playableCards;
+        return new ArrayList<>(playableCards);
     }
 
     public void removeCard(Card card){
@@ -42,10 +50,6 @@ public class Player {
 
     public void addCard(Card card){
         this.cards.add(card);
-    }
-
-    public ArrayList<Card> copyCards() {
-        return new ArrayList<>(cards);
     }
 }
 

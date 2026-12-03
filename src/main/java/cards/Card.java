@@ -8,7 +8,7 @@ public abstract class Card {
     private final String value;
     private final Effect effect;
 
-    Card(Color color,  String value, Effect effect) {
+    public Card(Color color,  String value, Effect effect) {
         this.color = color;
         this.value = value;
         this.effect = effect;

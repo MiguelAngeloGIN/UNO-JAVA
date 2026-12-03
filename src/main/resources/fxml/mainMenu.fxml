@@ -13,7 +13,6 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-
 <AnchorPane id="mainAnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.MainMenuController">
    <children>
       <Text layoutX="177.0" layoutY="107.0" strokeType="OUTSIDE" strokeWidth="0.0" text="WELCOME TO OUR UNO GAME" wrappingWidth="542.2506866455078">
@@ -37,18 +36,13 @@
             </LinearGradient>
          </fill>
       </Text>
-      <Text layoutX="94.0" layoutY="244.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Total number of players:">
-         <font>
-            <Font size="24.0" />
-         </font>
-      </Text>
       <ComboBox fx:id="totalPlayers" layoutX="377.0" layoutY="218.0" prefHeight="45.0" prefWidth="199.0" />
-      <Label id="GameTypeLabel" layoutX="94.0" layoutY="310.0" text="GameMode:">
+      <Label id="GameTypeLabel" fx:id="modeLabel" layoutX="94.0" layoutY="310.0" text="GameMode:">
          <font>
             <Font size="24.0" />
          </font>
       </Label>
-      <Button id="go" fx:id="go" layoutX="302.0" layoutY="387.0" mnemonicParsing="false" prefHeight="83.0" prefWidth="130.0" text="GO!">
+      <Button id="go" fx:id="mainButton" layoutX="301.0" layoutY="373.0" mnemonicParsing="false" onAction="#submit" prefHeight="59.0" prefWidth="130.0" text="GO!">
          <font>
             <Font name="Impact" size="48.0" />
          </font>
@@ -59,5 +53,10 @@
             <Image url="@../images/icon.png" />
          </image>
       </ImageView>
+      <Label id="GameTypeLabel" fx:id="totalLabel" layoutX="94.0" layoutY="223.0" text="Total Players">
+         <font>
+            <Font size="24.0" />
+         </font>
+      </Label>
    </children>
 </AnchorPane>

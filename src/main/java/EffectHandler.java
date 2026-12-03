@@ -26,7 +26,7 @@ public class EffectHandler {
         ArrayList <ArrayList<Card>> temp = new ArrayList<>();
 
         for (Player player : sequence) {
-            temp.add(player.copyCards());
+            temp.add(player.getCards());
             player.clearCards();
         }
         for (int i = temp.size()-1; i >= 0 ; i--) {
