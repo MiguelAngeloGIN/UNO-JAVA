@@ -2,10 +2,13 @@ package controllers;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.effect.ColorAdjust;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
@@ -23,6 +26,13 @@ public class PlayerSetupController {
     private Label totalLabel;
 
     @FXML
+    private HBox avatars1;
+
+    @FXML
+    private HBox avatars2;
+
+
+    @FXML
     private VBox selectedBox;
 
     @FXML
@@ -34,14 +44,24 @@ public class PlayerSetupController {
 
     private Integer totalPlayers;
 
+    private ImageView curAvatarImage;
+
+    private final ColorAdjust grayEffect = new ColorAdjust();
+
     private final ArrayList<Player> selectedPlayers =  new ArrayList<>();
+
+    public PlayerSetupController(){
+        grayEffect.setSaturation(-1);
+    }
 
 
     public void receiveMain(String gameMode, Integer totalPlayers){
         this.gameMode = gameMode;
         this.totalPlayers = totalPlayers;
-        totalLabel.setText(totalPlayers.toString());
-        modeLabel.setText(gameMode);
+        totalLabel.setText("Total: " + totalPlayers.toString());
+        modeLabel.setText("Game mode: " + gameMode);
+        grayHBox(avatars1);
+        grayHBox(avatars2);
     }
 
     public void addSelectedPlayer(){
@@ -74,6 +94,16 @@ public class PlayerSetupController {
         else{
             Player selectedPlayer = new Player(username, avatar);
             this.selectedPlayers.add(selectedPlayer);
+            Image image =  new Image(avatar);
+            ImageView imageView = new ImageView(image);
+            displaySelectedPlayer(username, imageView);
+            this.username.clear();
+            this.avatar = null;
+            if (curAvatarImage != null){
+                curAvatarImage.setEffect(grayEffect);
+                curAvatarImage = null;
+            }
+
         }
     }
 
@@ -91,6 +121,13 @@ public class PlayerSetupController {
     public void selectAvatar(ActionEvent event){
         if(event.getSource() instanceof Button button){
             this.avatar = getAvatarPath(button);
+            if(button.getGraphic() instanceof ImageView imageView){
+                if (curAvatarImage != null){
+                    curAvatarImage.setEffect(grayEffect);
+                }
+                imageView.setEffect(null);
+                this.curAvatarImage = imageView;
+            }
         }
     }
 
@@ -102,4 +139,16 @@ public class PlayerSetupController {
             }
         return null;
     }
+
+    public void grayHBox(HBox hBox){
+        for(Node node :hBox.getChildren()){
+            if(node instanceof Button button){
+                if(button.getGraphic() instanceof ImageView imageView){
+                    imageView.setEffect(grayEffect);
+                }
+            }
+        }
+    }
+
+
 }
