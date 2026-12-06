@@ -2,6 +2,7 @@ package cards;
 
 import enums.Color;
 import enums.Effect;
+import models.Card;
 
 public class Skip extends Card {
     public Skip(Color color) {

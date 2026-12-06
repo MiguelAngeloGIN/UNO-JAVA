@@ -1,4 +1,4 @@
-package cards;
+package models;
 
 import enums.Color;
 import enums.Effect;

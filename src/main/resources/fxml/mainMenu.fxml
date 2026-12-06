@@ -7,20 +7,45 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.paint.Color?>
 <?import javafx.scene.paint.LinearGradient?>
 <?import javafx.scene.paint.Stop?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane id="mainAnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.MainMenuController">
+<AnchorPane prefHeight="1080.0" prefWidth="1920.0" styleClass="anchor-pane" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.MainMenuController">
    <children>
-      <Text layoutX="177.0" layoutY="107.0" strokeType="OUTSIDE" strokeWidth="0.0" text="WELCOME TO OUR UNO GAME" wrappingWidth="542.2506866455078">
+      <ImageView fitHeight="276.0" fitWidth="430.0" layoutX="52.0" layoutY="52.0">
+         <image>
+            <Image url="@../images/icon.png" />
+         </image>
+      </ImageView>
+      <Button id="go" fx:id="mainButton" layoutX="855.0" layoutY="806.0" mnemonicParsing="false" onAction="#submit" prefHeight="137.0" prefWidth="240.0" text="GO!">
          <font>
-            <Font name="Impact" size="48.0" />
+            <Font name="Impact" size="72.0" />
+         </font>
+      </Button>
+      <ChoiceBox fx:id="gameMode" layoutX="1060.0" layoutY="349.0" prefHeight="119.0" prefWidth="458.0" />
+      <ComboBox fx:id="totalPlayers" layoutX="1063.0" layoutY="532.0" prefHeight="112.0" prefWidth="462.0" />
+      <Label id="GameTypeLabel" fx:id="totalLabel" layoutX="643.0" layoutY="380.0" prefHeight="81.0" prefWidth="344.0" text="Total Players:">
+         <font>
+            <Font size="55.0" />
+         </font>
+      </Label>
+      <Label id="GameTypeLabel" fx:id="modeLabel" layoutX="651.0" layoutY="515.0" text="GameMode:">
+         <font>
+            <Font size="55.0" />
+         </font>
+      </Label>
+      <Text layoutX="553.0" layoutY="211.0" strokeType="OUTSIDE" strokeWidth="0.0" text="WELCOME TO OUR UNO GAME!!!" wrappingWidth="1207.5839385986328">
+         <font>
+            <Font name="Impact" size="96.0" />
          </font>
          <fill>
-            <LinearGradient cycleMethod="REFLECT" endY="0.7539432266909242" startY="0.37223977170156003">
+            <LinearGradient cycleMethod="REFLECT" endX="1.0" endY="0.7539432266909242" startY="0.37223977170156003">
                <stops>
                   <Stop>
                      <color>
@@ -29,34 +54,57 @@
                   </Stop>
                   <Stop offset="1.0">
                      <color>
-                        <Color red="0.1362999975681305" green="0.4699999988079071" blue="0.30703023076057434" />
+                        <Color />
                      </color>
                   </Stop>
                </stops>
             </LinearGradient>
          </fill>
       </Text>
-      <ComboBox fx:id="totalPlayers" layoutX="377.0" layoutY="218.0" prefHeight="45.0" prefWidth="199.0" />
-      <Label id="GameTypeLabel" fx:id="modeLabel" layoutX="94.0" layoutY="310.0" text="GameMode:">
-         <font>
-            <Font size="24.0" />
-         </font>
-      </Label>
-      <Button id="go" fx:id="mainButton" layoutX="301.0" layoutY="373.0" mnemonicParsing="false" onAction="#submit" prefHeight="59.0" prefWidth="130.0" text="GO!">
-         <font>
-            <Font name="Impact" size="48.0" />
-         </font>
-      </Button>
-      <ChoiceBox fx:id="gameMode" layoutX="377.0" layoutY="305.0" prefHeight="45.0" prefWidth="199.0" />
-      <ImageView fitHeight="104.0" fitWidth="160.0" layoutX="10.0" layoutY="37.0">
-         <image>
-            <Image url="@../images/icon.png" />
-         </image>
-      </ImageView>
-      <Label id="GameTypeLabel" fx:id="totalLabel" layoutX="94.0" layoutY="223.0" text="Total Players">
-         <font>
-            <Font size="24.0" />
-         </font>
-      </Label>
+      <GridPane layoutX="58.0" layoutY="394.0" prefHeight="452.0" prefWidth="496.0">
+        <columnConstraints>
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+        </columnConstraints>
+        <rowConstraints>
+          <RowConstraints />
+          <RowConstraints maxHeight="14.3333740234375" minHeight="0.0" prefHeight="0.0" vgrow="SOMETIMES" />
+          <RowConstraints maxHeight="58.0" minHeight="10.0" prefHeight="58.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+        </rowConstraints>
+         <children>
+            <ImageView fitHeight="200.0" fitWidth="128.0">
+               <image>
+                  <Image url="@../images/cards/yellow/draw2.png" />
+               </image>
+            </ImageView>
+            <ImageView fitHeight="200.0" fitWidth="128.0" GridPane.columnIndex="1">
+               <image>
+                  <Image url="@../images/cards/wildcard/wildcard.png" />
+               </image>
+            </ImageView>
+            <ImageView fitHeight="200.0" fitWidth="128.0" GridPane.columnIndex="2">
+               <image>
+                  <Image url="@../images/cards/wildcard/draw4.png" />
+               </image>
+            </ImageView>
+            <ImageView fitHeight="200.0" fitWidth="128.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
+               <image>
+                  <Image url="@../images/cards/green/reverse.png" />
+               </image>
+            </ImageView>
+            <ImageView fitHeight="200.0" fitWidth="128.0" GridPane.columnIndex="2" GridPane.rowIndex="3">
+               <image>
+                  <Image url="@../images/cards/red/skip.png" />
+               </image>
+            </ImageView>
+            <ImageView fitHeight="200.0" fitWidth="128.0" GridPane.rowIndex="3">
+               <image>
+                  <Image url="@../images/cards/bluie/0.png" />
+               </image>
+            </ImageView>
+         </children>
+      </GridPane>
    </children>
 </AnchorPane>

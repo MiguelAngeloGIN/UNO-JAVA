@@ -1,4 +1,5 @@
-import cards.Card;
+import models.Card;
+import models.Player;
 
 import java.util.ArrayList;
 import java.util.LinkedList;

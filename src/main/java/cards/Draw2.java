@@ -2,6 +2,7 @@ package cards;
 
 import enums.Color;
 import enums.Effect;
+import models.Card;
 
 public class Draw2 extends Card {
     public Draw2(Color color) {

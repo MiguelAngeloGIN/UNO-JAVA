@@ -1,4 +1,7 @@
-import cards.Card;
+import models.Card;
+import models.Deck;
+import models.Player;
+
 import java.util.LinkedList;
 import java.util.Stack;
 

@@ -1,4 +1,4 @@
-import cards.Card;
+package models;
 
 import java.util.ArrayList;
 
@@ -13,7 +13,7 @@ public class Player {
         this.avatar = avatar;
     }
 
-    public String getName() {
+    public String getUsername() {
         return name;
     }
     public String getAvatar() {return avatar;}

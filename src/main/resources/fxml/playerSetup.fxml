@@ -7,68 +7,69 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
 <AnchorPane prefHeight="400.0" prefWidth="600.0" styleClass="anchor-pane" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.PlayerSetupController">
    <children>
-      <ImageView fitHeight="65.0" fitWidth="69.0" layoutY="22.0">
+      <ImageView fitHeight="65.0" fitWidth="73.0" layoutX="17.0" layoutY="7.0">
          <image>
             <Image url="@../images/icon.png" />
          </image>
       </ImageView>
-      <TextField fx:id="username" layoutX="212.0" layoutY="63.0" />
-      <Label fx:id="nameLabel" layoutX="110.0" layoutY="62.0" prefHeight="11.0" prefWidth="102.0" text="Username:">
+      <TextField fx:id="username" layoutX="175.0" layoutY="66.0" prefHeight="26.0" prefWidth="135.0" />
+      <Label layoutX="91.0" layoutY="67.0" prefHeight="11.0" prefWidth="102.0" text="Username:">
          <font>
-            <Font size="18.0" />
+            <Font size="14.0" />
          </font>
       </Label>
-      <Text layoutX="81.0" layoutY="36.0" strokeType="OUTSIDE" strokeWidth="0.0" text="SELECT A USER NAME AND AN AVATAR">
+      <Text layoutX="144.0" layoutY="37.0" strokeType="OUTSIDE" strokeWidth="0.0" text="SETUP THE PLAYERS">
          <font>
-            <Font size="20.0" />
+            <Font size="24.0" />
          </font>
       </Text>
-      <HBox layoutX="14.0" layoutY="115.0" prefHeight="100.0" prefWidth="471.0">
+      <HBox layoutX="14.0" layoutY="115.0" prefHeight="100.0" prefWidth="386.0">
          <children>
-            <Button layoutX="62.0" layoutY="10.0" mnemonicParsing="false" styleClass="avatar-button">
+            <Button layoutX="62.0" layoutY="10.0" mnemonicParsing="false" onAction="#selectAvatar" prefHeight="102.0" prefWidth="76.0" styleClass="avatar-button">
                <graphic>
-                  <ImageView fitHeight="96.0" fitWidth="62.0">
+                  <ImageView fitHeight="80.0" fitWidth="60.0">
                      <image>
                         <Image url="@../images/avatars/g1.png" />
                      </image>
                   </ImageView>
                </graphic>
             </Button>
-            <Button layoutX="166.0" layoutY="10.0" mnemonicParsing="false" prefHeight="109.0" prefWidth="87.0" styleClass="avatar-button">
+            <Button layoutX="166.0" layoutY="10.0" mnemonicParsing="false" prefHeight="109.0" prefWidth="1.0" styleClass="avatar-button">
                <graphic>
-                  <ImageView fitHeight="87.0" fitWidth="71.0">
+                  <ImageView fitHeight="80.0" fitWidth="60.0">
                      <image>
                         <Image url="@../images/avatars/g2.png" />
                      </image>
                   </ImageView>
                </graphic>
             </Button>
-            <Button layoutX="88.0" layoutY="10.0" mnemonicParsing="false" prefHeight="109.0" prefWidth="87.0" styleClass="avatar-button">
+            <Button layoutX="88.0" layoutY="10.0" mnemonicParsing="false" prefHeight="109.0" prefWidth="1.0" styleClass="avatar-button">
                <graphic>
-                  <ImageView fitHeight="87.0" fitWidth="76.0">
+                  <ImageView fitHeight="80.0" fitWidth="60.0">
                      <image>
                         <Image url="@../images/avatars/g3.png" />
                      </image>
                   </ImageView>
                </graphic>
             </Button>
-            <Button layoutX="175.0" layoutY="10.0" mnemonicParsing="false" prefHeight="109.0" prefWidth="87.0" styleClass="avatar-button">
+            <Button layoutX="175.0" layoutY="10.0" mnemonicParsing="false" prefHeight="109.0" prefWidth="1.0" styleClass="avatar-button">
                <graphic>
-                  <ImageView fitHeight="96.0" fitWidth="76.0">
+                  <ImageView fitHeight="80.0" fitWidth="60.0">
                      <image>
                         <Image url="@../images/avatars/g4.png" />
                      </image>
                   </ImageView>
                </graphic>
             </Button>
-            <Button layoutX="267.0" layoutY="10.0" mnemonicParsing="false" prefHeight="109.0" prefWidth="87.0" styleClass="avatar-button">
+            <Button layoutX="267.0" layoutY="10.0" mnemonicParsing="false" prefHeight="109.0" prefWidth="1.0" styleClass="avatar-button">
                <graphic>
-                  <ImageView fitHeight="87.0" fitWidth="62.0">
+                  <ImageView fitHeight="80.0" fitWidth="60.0">
                      <image>
                         <Image url="@../images/avatars/g5.png" />
                      </image>
@@ -77,38 +78,38 @@
             </Button>
          </children>
       </HBox>
-      <HBox layoutX="14.0" layoutY="219.0" prefHeight="100.0" prefWidth="471.0">
+      <HBox layoutX="42.0" layoutY="221.0" prefHeight="100.0" prefWidth="307.0">
          <children>
-            <Button layoutX="62.0" layoutY="10.0" mnemonicParsing="false" styleClass="avatar-button">
+            <Button layoutX="62.0" layoutY="10.0" mnemonicParsing="false" prefHeight="98.0" prefWidth="76.0" styleClass="avatar-button">
                <graphic>
-                  <ImageView fitHeight="97.0" fitWidth="76.0">
+                  <ImageView fitHeight="80.0" fitWidth="60.0">
                      <image>
                         <Image url="@../images/avatars/b3.png" />
                      </image>
                   </ImageView>
                </graphic>
             </Button>
-            <Button layoutX="166.0" layoutY="10.0" mnemonicParsing="false" prefHeight="109.0" prefWidth="87.0" styleClass="avatar-button">
+            <Button layoutX="166.0" layoutY="10.0" mnemonicParsing="false" prefHeight="109.0" prefWidth="1.0" styleClass="avatar-button">
                <graphic>
-                  <ImageView fitHeight="96.0" fitWidth="76.0">
+                  <ImageView fitHeight="80.0" fitWidth="60.0">
                      <image>
                         <Image url="@../images/avatars/b1.png" />
                      </image>
                   </ImageView>
                </graphic>
             </Button>
-            <Button layoutX="88.0" layoutY="10.0" mnemonicParsing="false" prefHeight="109.0" prefWidth="87.0" styleClass="avatar-button">
+            <Button layoutX="88.0" layoutY="10.0" mnemonicParsing="false" prefHeight="109.0" prefWidth="1.0" styleClass="avatar-button">
                <graphic>
-                  <ImageView fitHeight="87.0" fitWidth="76.0">
+                  <ImageView fitHeight="80.0" fitWidth="60.0">
                      <image>
                         <Image url="@../images/avatars/b4.png" />
                      </image>
                   </ImageView>
                </graphic>
             </Button>
-            <Button layoutX="175.0" layoutY="10.0" mnemonicParsing="false" prefHeight="109.0" prefWidth="87.0" styleClass="avatar-button">
+            <Button layoutX="175.0" layoutY="10.0" mnemonicParsing="false" prefHeight="109.0" prefWidth="1.0" styleClass="avatar-button">
                <graphic>
-                  <ImageView fitHeight="96.0" fitWidth="76.0">
+                  <ImageView fitHeight="80.0" fitWidth="60.0">
                      <image>
                         <Image url="@../images/avatars/b2.png" />
                      </image>
@@ -117,9 +118,16 @@
             </Button>
          </children>
       </HBox>
-      <Button id="go" layoutX="499.0" layoutY="338.0" mnemonicParsing="false" text="GO!" />
-      <Button fx:id="addPlayer" layoutX="183.0" layoutY="338.0" mnemonicParsing="false" text="ADD" />
-      <Label fx:id="totalLabel" layoutX="457.0" layoutY="32.0" text="Total Players: " />
-      <Label fx:id="modeLabel" layoutX="456.0" layoutY="78.0" text="Game  Mode: " />
+      <Button id="go" layoutX="302.0" layoutY="343.0" mnemonicParsing="false" text="GO!" />
+      <Button fx:id="addPlayer" layoutX="47.0" layoutY="345.0" mnemonicParsing="false" text="ADD" />
+      <Label fx:id="totalLabel" layoutX="409.0" layoutY="12.0" text="Total Players: ">
+         <font>
+            <Font size="14.0" />
+         </font></Label>
+      <Label fx:id="modeLabel" layoutX="407.0" layoutY="40.0" text="Game  Mode: ">
+         <font>
+            <Font size="14.0" />
+         </font></Label>
+      <VBox fx:id="selectedBox" layoutX="407.0" layoutY="60.0" prefHeight="335.0" prefWidth="186.0" />
    </children>
 </AnchorPane>

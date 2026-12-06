@@ -1,4 +1,6 @@
 import javafx.scene.control.TextField;
+import models.Player;
+
 import java.util.ArrayList;
 
 public class Setup {

@@ -1,3 +1,4 @@
+package models;
 
 import cards.*;
 import enums.Color;

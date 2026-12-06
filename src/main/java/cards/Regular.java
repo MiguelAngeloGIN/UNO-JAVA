@@ -2,6 +2,7 @@ package cards;
 
 import enums.Color;
 import enums.Effect;
+import models.Card;
 
 public class Regular extends Card {
 
