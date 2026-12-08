@@ -2,7 +2,9 @@ package controllers;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
+import javafx.scene.Parent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -14,6 +16,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import models.Player;
 
+import java.io.IOException;
 import java.util.ArrayList;
 
 
@@ -148,6 +151,25 @@ public class PlayerSetupController {
                 }
             }
         }
+    }
+
+    public void go() throws IOException {
+        if (this.selectedPlayers.size() == this.totalPlayers) {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/game.fxml"));
+            Parent root = loader.load();
+
+            GameController gameController = loader.getController();
+            gameController.receivePlayers(selectedPlayers, gameMode);
+            selectedBox.getScene().setRoot(root);
+        }
+        else  {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Error");
+            alert.setHeaderText("Player count not reached");
+            alert.setContentText("Please select " +  this.totalPlayers + " players" );
+            alert.showAndWait();
+        }
+
     }
 
 

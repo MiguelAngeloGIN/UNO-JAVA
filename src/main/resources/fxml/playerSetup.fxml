@@ -118,13 +118,13 @@
             </Button>
          </children>
       </HBox>
-      <Button id="go" layoutX="302.0" layoutY="343.0" mnemonicParsing="false" text="GO!" />
+      <Button id="go" layoutX="302.0" layoutY="343.0" mnemonicParsing="false" onAction="#go" text="GO!" />
       <Button layoutX="47.0" layoutY="345.0" mnemonicParsing="false" onAction="#addSelectedPlayer" text="ADD" />
       <Label fx:id="totalLabel" layoutX="409.0" layoutY="12.0" text="Total Players: ">
          <font>
             <Font size="14.0" />
          </font></Label>
-      <Label fx:id="modeLabel" layoutX="407.0" layoutY="40.0" text="Game  Mode: ">
+      <Label fx:id="modeLabel" layoutX="407.0" layoutY="40.0" text="models.Game  Mode: ">
          <font>
             <Font size="14.0" />
          </font></Label>

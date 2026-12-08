@@ -1,21 +1,30 @@
-import models.Card;
-import models.Deck;
-import models.Player;
+package models;
 
-import java.util.LinkedList;
+
+import java.util.ArrayList;
 import java.util.Stack;
+import utils.EffectHandler;
 
 public class Game {
-    LinkedList<Player> sequence = new LinkedList<Player>();
+    ArrayList<Player> sequence = new ArrayList<Player>();
     Stack<Card> drawDeck = new Stack<Card>();
     Stack<Card> discardDeck = new Stack<Card>();
-    private Boolean gameOver = false;
-
+    private final String gameMode;
+    private Boolean gameOver = true;
 
     Deck deck = new Deck();
 
+    public Game(ArrayList<Player> sequence,  String gameMode ) {
+        this.sequence = sequence;
+        this.gameMode = gameMode;
+    }
+
+    public ArrayList<Player> getSequence() {
+        return sequence;
+    }
+
     public void startGame(){
-        gameOver = true;
+        gameOver = false;
     }
 
     public void gameLoop(Card top){
@@ -23,6 +32,7 @@ public class Game {
             for(Player player : sequence){
                 int cur = sequence.indexOf(player);
                 if (!player.hasPlayableCards(top).isEmpty()){
+
 
                 }
             }
