@@ -23,7 +23,7 @@ public class MainMenuController implements Initializable {
     @FXML
     private ChoiceBox<String> gameMode;
 
-    private final String[] modes = {"Normal", "Knockout Tournament"};
+    private final String[] modes = {"Normal", "Knockout"};
 
     @FXML
     private ComboBox<Integer> totalPlayers;
@@ -58,8 +58,9 @@ public class MainMenuController implements Initializable {
             alert.showAndWait();
         }
 
-
     }
+
+
 
 
 }

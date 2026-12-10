@@ -11,7 +11,7 @@ public class Reverse extends Card {
 
     @Override
     public boolean canPlay(Card top) {
-        return top.getValue().equals("Reverse") || top.getColor().equals(this.getColor()) || anyCanPlay(top);
+        return top.getValue().equals("Reverse") || top.getColor().equals(this.getColor());
     }
 
     @Override

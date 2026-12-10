@@ -6,8 +6,8 @@ import java.util.Stack;
 import java.util.Collections;
 
 public class Deck {
-    private Stack<Card> drawDeck = new Stack<Card>();
-    private Stack<Card> discardDeck = new Stack<Card>();
+    private final Stack<Card> drawDeck = new Stack<Card>();
+    private final Stack<Card> discardDeck = new Stack<Card>();
 
     public Deck() {
         createCards();
@@ -20,6 +20,13 @@ public class Deck {
         createColorlessCards();
         createColoredCards();
         createColoredCards();
+    }
+
+    public Stack<Card> getDrawDeck() {
+        return drawDeck;
+    }
+    public Stack<Card> getDiscardDeck() {
+        return discardDeck;
     }
 
     public void createRegularCards() {
@@ -54,6 +61,9 @@ public class Deck {
     }
 
     public Card takeCard() {
+        if (drawDeck.size() == 1) {
+            refillDrawDeck();
+        }
        return drawDeck.pop();
     }
 

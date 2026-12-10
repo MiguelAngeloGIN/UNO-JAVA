@@ -19,4 +19,9 @@ public class Draw4 extends Card {
         return "DRAW 4!!!";
     }
 
+    @Override
+    public String getImagePath(){
+        return "/images/cards/wildcard/draw4.png";
+    }
+
 }

@@ -3,6 +3,7 @@ package controllers;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Alert;
@@ -94,6 +95,14 @@ public class PlayerSetupController {
             alert.showAndWait();
         }
 
+        else if (username.length() < 3 || username.length() > 8) {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Error");
+            alert.setHeaderText("Invalid username length");
+            alert.setContentText("Username must be between 3 and 8 characters.");
+            alert.showAndWait();
+        }
+
         else{
             Player selectedPlayer = new Player(username, avatar);
             this.selectedPlayers.add(selectedPlayer);
@@ -114,8 +123,10 @@ public class PlayerSetupController {
         HBox selected = new HBox();
         Label usernameLabel = new Label(username);
         selectedBox.getChildren().add(selected);
-        avatar.setFitHeight(22);
-        avatar.setFitWidth(15);
+        avatar.setFitHeight(72);
+        avatar.setFitWidth(80);
+        usernameLabel.setStyle("-fx-font-size: 24;");
+        selected.setAlignment(Pos.BOTTOM_LEFT);
         selected.setSpacing(10);
         selected.getChildren().add(avatar);
         selected.getChildren().add(usernameLabel);

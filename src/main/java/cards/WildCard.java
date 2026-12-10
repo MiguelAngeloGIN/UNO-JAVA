@@ -19,4 +19,9 @@ public class WildCard extends Card {
         return "WILDCARD!!!";
     }
 
+    @Override
+    public String getImagePath(){
+        return "/images/cards/wildcard/wildcard.png";
+    }
+
 }

@@ -3,6 +3,8 @@ package models;
 import enums.Color;
 import enums.Effect;
 
+import java.util.Locale;
+
 public abstract class Card {
     private final Color color;
     private final String value;
@@ -28,8 +30,16 @@ public abstract class Card {
 
     public abstract boolean canPlay(Card top);
 
-    public boolean anyCanPlay(Card top){
-       return top.getEffect().equals(Effect.DRAW4) || top.getEffect().equals(Effect.WILDCARD);
+    public String getImagePath(){
+        return "/images/" +color.toString().toLowerCase(Locale.ROOT) + "/" + value.toLowerCase(Locale.ROOT) + ".png";
+    }
+
+    public boolean canPlayOnColor(Color chosenColor) {
+        return chosenColor.equals(color);
+    }
+
+    public boolean canPlayAgain(Card top){
+        return top.value.equals(value);
     }
 
     public String message() {
