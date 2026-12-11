@@ -8,20 +8,47 @@
 
 <AnchorPane fx:id="root" prefHeight="1080.0" prefWidth="1920.0" styleClass="anchor-pane" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.GameController">
    <children>
-      <ImageView fitHeight="300.0" fitWidth="175.0" layoutX="652.0" layoutY="348.0">
+      <ImageView fitHeight="300.0" fitWidth="175.0" layoutX="741.0" layoutY="339.0">
          <image>
             <Image url="@../images/cards/back.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="discarded" fitHeight="300.0" fitWidth="175.0" layoutX="914.0" layoutY="348.0" pickOnBounds="true" preserveRatio="true" />
+      <ImageView fx:id="discarded" fitHeight="300.0" fitWidth="175.0" layoutX="1004.0" layoutY="345.0" pickOnBounds="true" preserveRatio="true" />
       <ImageView fx:id="uno" fitHeight="199.0" fitWidth="315.0" layoutX="773.0" layoutY="588.0" visible="false">
          <image>
             <Image url="@../images/icon.png" />
          </image>
       </ImageView>
-      <HBox fx:id="topContainer" alignment="CENTER" layoutX="3.0" layoutY="19.0" prefHeight="163.0" prefWidth="1969.0" />
-      <HBox fx:id="bottomContainer" alignment="CENTER" layoutY="892.0" prefHeight="163.0" prefWidth="1973.0" />
-      <VBox fx:id="leftContainer" alignment="CENTER" layoutX="31.0" layoutY="-2.0" prefHeight="1088.0" prefWidth="235.0" />
-      <VBox fx:id="rightContainer" alignment="CENTER" layoutX="1654.0" layoutY="-1.0" prefHeight="1085.0" prefWidth="235.0" />
+      <HBox fx:id="topContainer"
+            alignment="CENTER"
+            prefHeight="174"
+            spacing="150"
+            AnchorPane.topAnchor="0"
+            AnchorPane.leftAnchor="0"
+            AnchorPane.rightAnchor="0" />
+
+      <HBox fx:id="bottomContainer"
+            alignment="CENTER"
+            prefHeight="174"
+            spacing="150"
+            AnchorPane.bottomAnchor="0"
+            AnchorPane.leftAnchor="0"
+            AnchorPane.rightAnchor="0" />
+
+      <VBox fx:id="leftContainer"
+            alignment="CENTER"
+            prefWidth="174"
+            spacing="150"
+            AnchorPane.topAnchor="0"
+            AnchorPane.bottomAnchor="0"
+            AnchorPane.leftAnchor="0" />
+
+      <VBox fx:id="rightContainer"
+            alignment="CENTER"
+            prefWidth="174"
+            spacing="150"
+            AnchorPane.topAnchor="0"
+            AnchorPane.bottomAnchor="0"
+            AnchorPane.rightAnchor="0" />
    </children>
 </AnchorPane>

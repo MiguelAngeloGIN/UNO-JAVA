@@ -4,7 +4,6 @@ package models;
 import java.util.ArrayList;
 
 import enums.Color;
-import utils.EffectHandler;
 
 public class Game {
     private ArrayList<Player> sequence = new ArrayList<Player>();

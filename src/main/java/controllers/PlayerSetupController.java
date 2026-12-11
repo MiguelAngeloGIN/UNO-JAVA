@@ -95,11 +95,11 @@ public class PlayerSetupController {
             alert.showAndWait();
         }
 
-        else if (username.length() < 3 || username.length() > 8) {
+        else if (username.length() > 8) {
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
             alert.setTitle("Error");
             alert.setHeaderText("Invalid username length");
-            alert.setContentText("Username must be between 3 and 8 characters.");
+            alert.setContentText("Username must less than 8 characters.");
             alert.showAndWait();
         }
 
