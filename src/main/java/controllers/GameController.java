@@ -9,6 +9,7 @@ import javafx.scene.layout.*;
 
 import models.Player;
 import models.Game;
+import views.PlayerView;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -50,28 +51,29 @@ public class GameController {
         this.gameMode = gameMode;
         this.game = new Game(players, gameMode);
         java.util.ArrayList <Player> sequence = game.getSequence();
-        displayCardsInContainer(sequence);
+        //displayCardsInContainer(sequence);
         curPlayer = sequence.get(0);
     }
 
 
-    public void displayCardsInContainer(ArrayList<Player> sequence) {
+//    public void displayCardsInContainer(ArrayList<Player> sequence) {
+//
+//        for (int i = 0; i<sequence.size(); i++) {
+//            switch (i % 4) {
+//                case 0 -> addBackCards(0, bottomContainer);
+//                case 1 -> addBackCards(180, topContainer);
+//                case 2 -> addBackCards(270, rightContainer);
+//                case 3 -> addBackCards(90, leftContainer);
+//            }
+//
+//        }
+//    }
 
-        for (int i = 0; i<sequence.size(); i++) {
-            switch (i % 4) {
-                case 0 -> addBackCards(0, bottomContainer);
-                case 1 -> addBackCards(180, topContainer);
-                case 2 -> addBackCards(270, rightContainer);
-                case 3 -> addBackCards(90, leftContainer);
-            }
 
-        }
-    }
-
-
-    public void addBackCards(int rotation, Pane container) {
+    public void addBackCards(Player player, Pane container, Pane hand, int rotation) {
 
         Pane backCards = (container instanceof HBox) ? new HBox() : new VBox();
+
 
 
         for (int i = 0; i < 7; i++) {
@@ -97,6 +99,7 @@ public class GameController {
                 vbox.setSpacing(-130);
             }
         }
+        PlayerView playerView = new PlayerView(player, playerArea, hand, backCards);
 
         container.getChildren().add(backCards);
     }
