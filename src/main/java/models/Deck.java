@@ -32,6 +32,7 @@ public class Deck {
     public void createRegularCards() {
         for (int i = 1; i < 10; i++) {
             for (Color color : Color.values()) {
+                if (color == Color.NONE) continue;
                 Card card = new Regular(color, String.valueOf(i));
                 drawDeck.push(card);
             }
@@ -49,6 +50,7 @@ public class Deck {
 
     public void createColoredCards() {
         for (Color color : Color.values()) {
+            if (color == Color.NONE) continue;
             Card zero = new Zero(color);
             drawDeck.push(zero);
             Card reverse = new Reverse(color);

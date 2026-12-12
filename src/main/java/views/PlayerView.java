@@ -1,70 +1,166 @@
 package views;
 
+import enums.Position;
+
+import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.control.Label;
+import javafx.scene.effect.ColorAdjust;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.control.ScrollPane;
+
+import models.Card;
 import models.Player;
+
+import java.util.ArrayList;
+import java.util.Objects;
 
 
 public class PlayerView {
     private final Player player;
-    private final Pane playerArea;
+    private final HBox playerArea;
     private final StackPane cardsPane;
-    private final Pane playerInfo;
-    private final Pane hand;
-    private final Pane backCards;
+    private final StackPane infoPane;
+    private final VBox playerInfo;
+    private final HBox hand;
+    private final HBox backCards;
+    private final Position position;
+    private final StackPane wrapper;
+    private final ScrollPane handScroll;
+    private final ColorAdjust grayEffect = new ColorAdjust();
 
-    public PlayerView(Player player, Pane hand, Pane backCards, boolean horizontal) {
+    public PlayerView(Player player, Position position) {
 
         this.player = player;
-        this.hand = hand;
-        this.backCards = backCards;
+        this.hand = getPlayerHand(player);
+        this.position = position;
+        this.backCards = addBackCards();
+        this.handScroll = setScrolling();
 
         Label username = new Label(player.getUsername());
+        username.setStyle("-fx-font-size: 24;");
 
         Image img = new Image (player.getAvatar());
         ImageView avatar = new ImageView(img);
+        avatar.setFitHeight(90);
+        avatar.setFitWidth(98);
 
         backCards.setVisible(true);
         backCards.setManaged(true);
-        hand.setVisible(false);
-        hand.setManaged(false);
+        handScroll.setVisible(false);
+        handScroll.setManaged(false);
 
-        playerArea = horizontal ? new VBox() : new HBox();
-        cardsPane = new StackPane(backCards, hand);
-        playerInfo = horizontal ? new HBox(username, avatar) : new VBox(username, avatar);
+        playerArea = new HBox();
+        playerInfo = new VBox(avatar, username);
+        cardsPane = new StackPane(backCards, handScroll);
+        infoPane = new StackPane(playerInfo);
 
-        playerArea.getChildren().addAll(cardsPane,  playerInfo);
+        playerArea.setSpacing(20);
+        playerArea.getChildren().addAll(infoPane, cardsPane);
+
+        wrapper = new StackPane(playerArea);
 
         organizePlayerArena();
+
+        grayEffect.setSaturation(-1);
     }
 
     public  Player getPlayer(){
         return player;
     }
-
-    public Pane getPlayerArea() {
-        return playerArea;
-    }
-    public Pane getHand() {
+    public HBox getHand() {
         return hand;
     }
-    public Pane getBackCards() {
+    public HBox getBackCards() {
         return backCards;
     }
+    public StackPane getPlayerArea() {
+        return wrapper;
+    }
 
-    private void organizePlayerArena(){
-        if (playerArea instanceof HBox){
-            playerArea.setPrefHeight(220);
-            playerInfo.setPrefHeight(40);
+    private HBox addBackCards() {
+
+        HBox backCards = new HBox();
+        backCards.setSpacing(-130);
+
+        for (int i = 0; i < 7; i++) {
+            Image c = new Image("/images/cards/back2.png");
+            ImageView backCard = new ImageView(c);
+            backCard.setFitWidth(145);
+            backCard.setFitHeight(190);
+
+            backCards.getChildren().add(backCard);
         }
-        else{
-            playerArea.setPrefWidth(220);
-            playerInfo.setPrefWidth(40);
+        return  backCards;
+    }
+
+    private HBox getPlayerHand(Player player) {
+        HBox hand = new HBox();
+        ArrayList<Card> cards = player.getCards();
+        for (Card card:cards){
+            Image img = new Image(card.getImagePath());
+            ImageView  cardView = new ImageView(img);
+            cardView.setFitWidth(145);
+            cardView.setFitHeight(190);
+            cardView.setEffect(grayEffect);
+            hand.getChildren().add(cardView);
+        }
+        return hand;
+    }
+
+    private ScrollPane setScrolling(){
+        ScrollPane scrollPane = new ScrollPane(hand);
+
+        scrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+        scrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+
+        scrollPane.setPrefViewportWidth(900);
+        scrollPane.setPrefViewportHeight(190);
+
+        scrollPane.setMaxWidth(900);
+        scrollPane.setMaxHeight(200);
+
+        scrollPane.setFitToWidth(false);
+        scrollPane.setPannable(true);
+
+        return scrollPane;
+    }
+
+    private void organizePlayerArena() {
+
+        playerInfo.setAlignment(Pos.BOTTOM_CENTER);
+
+        boolean vertical = position == Position.LEFT
+                || position == Position.RIGHT;
+
+        playerArea.applyCss();
+
+        double width = playerArea.prefWidth(-1);
+        double height = playerArea.prefHeight(-1);
+
+        playerArea.setMinSize(width, height);
+        playerArea.setPrefSize(width, height);
+        playerArea.setMaxSize(width, height);
+
+        if (vertical) {
+            wrapper.setMinSize(height, width);
+            wrapper.setPrefSize(height, width);
+            wrapper.setMaxSize(height, width);
+        } else {
+            wrapper.setMinSize(width, height);
+            wrapper.setPrefSize(width, height);
+            wrapper.setMaxSize(width, height);
+        }
+
+        switch (position) {
+            case LEFT -> playerArea.setRotate(90);
+            case RIGHT -> playerArea.setRotate(270);
+            case TOP -> playerArea.setRotate(180);
+            case BOTTOM -> playerArea.setRotate(0);
         }
     }
 
@@ -72,17 +168,14 @@ public class PlayerView {
         if(backCards.isVisible()){
             backCards.setVisible(false);
             backCards.setManaged(false);
-            hand.setVisible(true);
-            hand.setManaged(true);
+            handScroll.setVisible(true);
+            handScroll.setManaged(true);
         }
         else{
-            hand.setVisible(false);
-            hand.setManaged(false);
+            handScroll.setVisible(false);
+            handScroll.setManaged(false);
             backCards.setVisible(true);
             backCards.setManaged(true);
         }
     }
-
-
-
 }

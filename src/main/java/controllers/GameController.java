@@ -1,48 +1,36 @@
 package controllers;
 
+import enums.Position;
 import javafx.fxml.FXML;
-import javafx.geometry.Insets;
-import javafx.geometry.Pos;
-import javafx.scene.image.Image;
+import javafx.scene.Node;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 
+import models.Card;
 import models.Player;
 import models.Game;
 import views.PlayerView;
 
 import java.util.ArrayList;
-import java.util.Arrays;
+import java.util.Objects;
+
 
 public class GameController {
 
-    @FXML
-    ImageView uno;
+    @FXML private ImageView uno;
+    @FXML private AnchorPane root;
+    @FXML private HBox topContainer;
+    @FXML private HBox bottomContainer;
+    @FXML private VBox leftContainer;
+    @FXML private VBox rightContainer;
+    @FXML private ImageView discarded;
+    @FXML private ImageView drawPile;
 
-    @FXML
-    AnchorPane root;
+    private String gameMode;
+    private PlayerView curPlayerView;
+    private Game game;
 
-    @FXML
-    HBox topContainer;
-
-    @FXML
-    HBox bottomContainer;
-
-    @FXML
-    VBox leftContainer;
-
-    @FXML
-    VBox rightContainer;
-
-    @FXML
-    ImageView discarded;
-
-    String gameMode;
-
-    Player curPlayer;
-
-    Game game;
-
+    private final ArrayList<PlayerView> playerViews = new ArrayList<>();
 
 
 
@@ -50,68 +38,82 @@ public class GameController {
     public void receivePlayers(ArrayList<Player> players, String gameMode) {
         this.gameMode = gameMode;
         this.game = new Game(players, gameMode);
+        game.distributeCards();
         java.util.ArrayList <Player> sequence = game.getSequence();
-        //displayCardsInContainer(sequence);
-        curPlayer = sequence.get(0);
+        displayCardsInContainer(sequence);
+
+    }
+
+    public void manageTurns(){
+
     }
 
 
-//    public void displayCardsInContainer(ArrayList<Player> sequence) {
-//
-//        for (int i = 0; i<sequence.size(); i++) {
-//            switch (i % 4) {
-//                case 0 -> addBackCards(0, bottomContainer);
-//                case 1 -> addBackCards(180, topContainer);
-//                case 2 -> addBackCards(270, rightContainer);
-//                case 3 -> addBackCards(90, leftContainer);
-//            }
-//
-//        }
-//    }
+    public void displayCardsInContainer(ArrayList<Player> sequence) {
 
-
-    public void addBackCards(Player player, Pane container, Pane hand, int rotation) {
-
-        Pane backCards = (container instanceof HBox) ? new HBox() : new VBox();
-
-
-
-        for (int i = 0; i < 7; i++) {
-            Image c = new Image("/images/cards/back2.png");
-            ImageView backCard = new ImageView(c);
-            backCard.setFitWidth(145);
-            backCard.setFitHeight(174);
-            backCard.setRotate(rotation);
-
-            if (backCards instanceof HBox hbox) {
-                hbox.getChildren().add(backCard);
-                hbox.setSpacing(-130);
-            }
-            else {
-                VBox vbox = (VBox) backCards;
-
-                StackPane wrapper = new StackPane(backCard);
-                wrapper.setMinSize(174, 145);
-                wrapper.setPrefSize(174, 145);
-                wrapper.setMaxSize(174, 145);
-
-                vbox.getChildren().add(wrapper);
-                vbox.setSpacing(-130);
+        for (int i = 0; i<sequence.size(); i++) {
+            Player player = sequence.get(i);
+            switch (i % 4) {
+                case 0 -> addPlayerView(player, Position.BOTTOM, bottomContainer);
+                case 1 -> addPlayerView(player, Position.TOP, topContainer);
+                case 2 -> addPlayerView(player, Position.RIGHT, rightContainer);
+                case 3 -> addPlayerView(player, Position.LEFT, leftContainer);
             }
         }
-        PlayerView playerView = new PlayerView(player, playerArea, hand, backCards);
-
-        container.getChildren().add(backCards);
     }
 
 
-    public void displayPlayerCard(Player player){
+    public void addPlayerView(Player player, Position position, Pane container) {
+
+        PlayerView playerView = new PlayerView(player, position);
+        playerViews.add(playerView);
+
+        if (curPlayerView == null) {
+            curPlayerView = playerView;
+        }
+        container.getChildren().add(playerView.getPlayerArea());
     }
 
-    public void setDiscarded(Game game) {
-        String path = game.getTopCard().getImagePath();
-        Image image = new Image(path);
-        discarded.setImage(image);
-
+    public void toggleCards(){
+        curPlayerView.toggleCards();
     }
+
+    public void playPlayableCards(){
+        Player player = curPlayerView.getPlayer();
+        HBox hand = curPlayerView.getHand();
+        if (player.getPlayableCards() != null){
+            ArrayList<Card> playableCards = new ArrayList<>(player.getPlayableCards());
+
+            for (Node node : hand.getChildren()) {
+                ImageView cardView = (ImageView) node;
+
+                for (Card card : playableCards) {
+                    String path = Objects.requireNonNull(getClass().getResource(card.getImagePath())).toExternalForm();
+
+                    if (cardView.getImage().getUrl().equals(path)) {
+                        cardView.setEffect(null);
+                        cardView.setOnMouseClicked(event -> {
+                            if (event.getClickCount()==2){
+                                game.playCard(card, player);
+                                hand.getChildren().remove(cardView);
+                                discarded.setImage(cardView.getImage());
+                            }
+                        });
+
+                    }
+                }
+            }
+        }
+    }
+
+
+
+
+
+//    public void setDiscarded(Game game) {
+//        String path = game.getTopCard().getImagePath();
+//        Image image = new Image(path);
+//        discarded.setImage(image);
+//
+//    }
 }

@@ -124,7 +124,7 @@ public class PlayerSetupController {
         Label usernameLabel = new Label(username);
         selectedBox.getChildren().add(selected);
         avatar.setFitHeight(72);
-        avatar.setFitWidth(80);
+        avatar.setFitWidth(76);
         usernameLabel.setStyle("-fx-font-size: 24;");
         selected.setAlignment(Pos.BOTTOM_LEFT);
         selected.setSpacing(10);

@@ -31,7 +31,7 @@ public abstract class Card {
     public abstract boolean canPlay(Card top);
 
     public String getImagePath(){
-        return "/images/" +color.toString().toLowerCase(Locale.ROOT) + "/" + value.toLowerCase(Locale.ROOT) + ".png";
+        return "/images/cards/" +color.toString().toLowerCase(Locale.ROOT) + "/" + value.toLowerCase(Locale.ROOT) + ".png";
     }
 
     public boolean canPlayOnColor(Color chosenColor) {
