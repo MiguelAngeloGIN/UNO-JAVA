@@ -26,9 +26,10 @@ public class Game {
     public ArrayList<Player> getSequence() {
         return sequence;
     }
-    public Card getTopCard() {
-        return topCard;
-    }
+    public int getDirection() {return direction;}
+    public Card getTopCard() {return topCard;}
+    public Color getCurColor() {return curColor;}
+
 
 
     public void startGame(){
@@ -74,9 +75,10 @@ public class Game {
         curColor = card.getColor();
     }
 
-    public void drawCard(Player player){
+    public Card drawCard(Player player){
         Card card = deck.takeCard();
         player.addCard(card);
+        return card;
     }
 
     public void applyEffect(Card card){

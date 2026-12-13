@@ -3,7 +3,6 @@ package views;
 import enums.Position;
 
 import javafx.geometry.Pos;
-import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.effect.ColorAdjust;
 import javafx.scene.image.Image;
@@ -17,7 +16,7 @@ import models.Card;
 import models.Player;
 
 import java.util.ArrayList;
-import java.util.Objects;
+
 
 
 public class PlayerView {
@@ -78,9 +77,8 @@ public class PlayerView {
     public HBox getBackCards() {
         return backCards;
     }
-    public StackPane getPlayerArea() {
-        return wrapper;
-    }
+    public StackPane getPlayerArea() {return wrapper;}
+    public ColorAdjust getGrayEffect() {return grayEffect;}
 
     private HBox addBackCards() {
 
@@ -101,15 +99,22 @@ public class PlayerView {
     private HBox getPlayerHand(Player player) {
         HBox hand = new HBox();
         ArrayList<Card> cards = player.getCards();
-        for (Card card:cards){
-            Image img = new Image(card.getImagePath());
-            ImageView  cardView = new ImageView(img);
-            cardView.setFitWidth(145);
-            cardView.setFitHeight(190);
-            cardView.setEffect(grayEffect);
-            hand.getChildren().add(cardView);
+        for (Card card : cards) {
+            initializeCards(hand, card);
         }
         return hand;
+        }
+
+
+    public void initializeCards(HBox hand, Card card) {
+        Image img = new Image(card.getImagePath());
+        ImageView cardView = new ImageView(img);
+        cardView.setUserData(card);
+        cardView.setFitWidth(145);
+        cardView.setFitHeight(190);
+        cardView.setEffect(grayEffect);
+        hand.getChildren().add(cardView);
+
     }
 
     private ScrollPane setScrolling(){

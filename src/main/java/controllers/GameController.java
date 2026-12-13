@@ -3,6 +3,7 @@ package controllers;
 import enums.Position;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 
@@ -12,7 +13,6 @@ import models.Game;
 import views.PlayerView;
 
 import java.util.ArrayList;
-import java.util.Objects;
 
 
 public class GameController {
@@ -33,19 +33,24 @@ public class GameController {
     private final ArrayList<PlayerView> playerViews = new ArrayList<>();
 
 
-
-
     public void receivePlayers(ArrayList<Player> players, String gameMode) {
         this.gameMode = gameMode;
         this.game = new Game(players, gameMode);
         game.distributeCards();
         java.util.ArrayList <Player> sequence = game.getSequence();
         displayCardsInContainer(sequence);
-
+        curPlayerView.toggleCards();
+        playPlayableCards();
     }
 
     public void manageTurns(){
-
+        int direction = game.getDirection();
+        int turn = playerViews.indexOf(curPlayerView);
+        curPlayerView.toggleCards();
+        turn = (turn + direction + playerViews.size())%playerViews.size();
+        curPlayerView =  playerViews.get(turn);
+        curPlayerView.toggleCards();
+        playPlayableCards();
     }
 
 
@@ -74,46 +79,79 @@ public class GameController {
         container.getChildren().add(playerView.getPlayerArea());
     }
 
-    public void toggleCards(){
-        curPlayerView.toggleCards();
+
+    public void playPlayableCards() {
+        Player player = curPlayerView.getPlayer();
+
+        player.calculatePlayableCards(game.getTopCard(), game.getCurColor());
+
+        HBox hand = organizeHand(player);
+        ArrayList<Card> playableCards = player.getPlayableCards();
+
+        enablePlayableCards(player, hand, playableCards);
     }
 
-    public void playPlayableCards(){
+    public void drawCards() {
         Player player = curPlayerView.getPlayer();
         HBox hand = curPlayerView.getHand();
-        if (player.getPlayableCards() != null){
-            ArrayList<Card> playableCards = new ArrayList<>(player.getPlayableCards());
+        Card card = game.drawCard(player);
+        curPlayerView.initializeCards(hand, card);
+        playPlayableCards();
+    }
 
-            for (Node node : hand.getChildren()) {
-                ImageView cardView = (ImageView) node;
+    private void enablePlayableCards(Player player, HBox hand, ArrayList<Card> playableCards){
 
-                for (Card card : playableCards) {
-                    String path = Objects.requireNonNull(getClass().getResource(card.getImagePath())).toExternalForm();
+        for (Node node : hand.getChildren()) {
+            ImageView cardView = (ImageView) node;
+            Card card = (Card) cardView.getUserData();
 
-                    if (cardView.getImage().getUrl().equals(path)) {
-                        cardView.setEffect(null);
-                        cardView.setOnMouseClicked(event -> {
-                            if (event.getClickCount()==2){
-                                game.playCard(card, player);
-                                hand.getChildren().remove(cardView);
-                                discarded.setImage(cardView.getImage());
-                            }
-                        });
+            if (playableCards.contains(card)) {
+                cardView.setEffect(null);
+                cardView.setOnMouseClicked(event -> {
+                    if (event.getClickCount()==2){
+                        game.playCard(card, player);
+                        hand.getChildren().remove(cardView);
+                        discarded.setImage(cardView.getImage());
 
+                        playPlayableCards();
                     }
+                });
+            }
+            else {
+                cardView.setEffect(curPlayerView.getGrayEffect());
+                cardView.setOnMouseClicked(null);
+            }
+        }
+    }
+
+    private HBox organizeHand(Player player){
+
+        HBox hand = curPlayerView.getHand();
+        ArrayList<ImageView> handCopy = new ArrayList<>();
+
+        for (Node node : hand.getChildren()) {
+            handCopy.add((ImageView) node);
+        }
+        ArrayList<Card> playableCards = new ArrayList<>(player.getPlayableCards());
+        ArrayList<Card> nonPlayableCards = new ArrayList<>(player.getCards());
+        nonPlayableCards.removeAll(playableCards);
+        hand.getChildren().clear();
+
+        reAddCardToHand(hand, handCopy, playableCards);
+        reAddCardToHand(hand, handCopy, nonPlayableCards);
+
+        return  hand;
+    }
+
+    private void reAddCardToHand(HBox hand, ArrayList<ImageView> handCopy, ArrayList<Card> cardsList){
+        for  (Card card : cardsList) {
+            for (ImageView copy : handCopy) {
+                if(copy.getUserData() == card){
+                    hand.getChildren().add(copy);
                 }
             }
         }
     }
 
 
-
-
-
-//    public void setDiscarded(Game game) {
-//        String path = game.getTopCard().getImagePath();
-//        Image image = new Image(path);
-//        discarded.setImage(image);
-//
-//    }
 }

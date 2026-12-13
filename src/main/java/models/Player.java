@@ -1,5 +1,7 @@
 package models;
 
+import enums.Color;
+
 import java.util.ArrayList;
 
 public class Player {
@@ -24,24 +26,29 @@ public class Player {
         return new ArrayList<>(this.playableCards);
     }
 
-
     public void clearCards(){
         cards.clear();
     }
-
     public boolean hasCards(){
         return !cards.isEmpty();
     }
 
 
-    public ArrayList<Card> hasPlayableCards(Card top) {
+    public void calculatePlayableCards(Card top, Color curColor) {
         playableCards.clear();
         for(Card card : this.cards){
-            if (card.canPlay(top)){
+            if(top == null){
+                playableCards.add(card);
+            }
+            else if (top.getValue().equalsIgnoreCase("WildCard") || top.getValue().equalsIgnoreCase("Draw4")) {
+                if(card.canPlayOnColor(curColor)){
+                    playableCards.add(card);
+                }
+            }
+            else if (card.canPlay(top) || card.canPlayAgain(top)){
                 playableCards.add(card);
             }
         }
-        return new ArrayList<>(playableCards);
     }
 
     public void removeCard(Card card){
