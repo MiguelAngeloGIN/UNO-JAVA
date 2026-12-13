@@ -45,7 +45,16 @@ public class Player {
                     playableCards.add(card);
                 }
             }
-            else if (card.canPlay(top) || card.canPlayAgain(top)){
+            else if (card.canPlay(top)) {
+                playableCards.add(card);
+            }
+        }
+    }
+
+    public void recalculatePlayableCards(Card top, Color curColor) {
+        playableCards.clear();
+        for(Card card : this.cards){
+            if(card.canPlayAgain(top)){
                 playableCards.add(card);
             }
         }

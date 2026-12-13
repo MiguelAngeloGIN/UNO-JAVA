@@ -80,6 +80,7 @@ public class PlayerView {
     public StackPane getPlayerArea() {return wrapper;}
     public ColorAdjust getGrayEffect() {return grayEffect;}
 
+
     private HBox addBackCards() {
 
         HBox backCards = new HBox();
@@ -106,7 +107,7 @@ public class PlayerView {
         }
 
 
-    public void initializeCards(HBox hand, Card card) {
+    public ImageView initializeCards(HBox hand, Card card) {
         Image img = new Image(card.getImagePath());
         ImageView cardView = new ImageView(img);
         cardView.setUserData(card);
@@ -114,7 +115,7 @@ public class PlayerView {
         cardView.setFitHeight(190);
         cardView.setEffect(grayEffect);
         hand.getChildren().add(cardView);
-
+        return  cardView;
     }
 
     private ScrollPane setScrolling(){

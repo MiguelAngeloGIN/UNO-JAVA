@@ -12,8 +12,9 @@ public class Game {
     private Color curColor;
     private  Player currentPlayer;
     private int curPlayerPosition;
-    private  int direction;
+    private  int direction=1;
     private boolean gameOver = true;
+    private int hasToDraw = 0;
 
 
     private final Deck deck = new Deck();
@@ -29,11 +30,13 @@ public class Game {
     public int getDirection() {return direction;}
     public Card getTopCard() {return topCard;}
     public Color getCurColor() {return curColor;}
+    public Player getCurrentPlayer() {return currentPlayer;}
 
 
 
     public void startGame(){
         gameOver = false;
+        currentPlayer = sequence.get(0);
         distributeCards();
     }
 
@@ -81,7 +84,9 @@ public class Game {
         return card;
     }
 
-    public void applyEffect(Card card){
+
+
+    public void turnEffect(Card card){
         switch (card.getEffect()) {
             case SKIP -> {
                 nextTurn(2);
@@ -106,23 +111,38 @@ public class Game {
                 }
                 nextTurn(1);
             }
-            case WILDCARD ->  { 
-                nextTurn(0);
-            }
 
-            case DRAW4 ->   {
-                nextTurn(1);
-            }
         }
     }
 
-    public void handleDrawCard(Card card){}
+    public void colorEffect(Color chosenColor){
+        curColor = chosenColor;
+    }
+
+
+    public void onDrawEffect(Card card){
+        switch(card.getEffect()){
+            case SKIP -> {
+                hasToDraw = 0;
+            }
+            case REVERSE -> {
+
+            }
+            case DRAW2 -> {
+                hasToDraw += 2;
+            }
+            case DRAW4 -> {
+                hasToDraw += 4;
+            }
+        }
+    }
 
 
     public void nextTurn(int multiplier){
         if (currentPlayer == null)  {
             currentPlayer = sequence.get(0);
             curPlayerPosition = 0;
+
 
         }
         else{

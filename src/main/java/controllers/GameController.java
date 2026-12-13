@@ -3,9 +3,11 @@ package controllers;
 import enums.Position;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
-import javafx.scene.image.Image;
+import javafx.scene.control.Button;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
+import javafx.scene.Cursor;
+import javafx.scene.effect.Glow;
 
 import models.Card;
 import models.Player;
@@ -13,6 +15,7 @@ import models.Game;
 import views.PlayerView;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 
 
 public class GameController {
@@ -25,10 +28,14 @@ public class GameController {
     @FXML private VBox rightContainer;
     @FXML private ImageView discarded;
     @FXML private ImageView drawPile;
+    @FXML private Button passTurn;
 
     private String gameMode;
     private PlayerView curPlayerView;
     private Game game;
+    private boolean hasDrawn = false;
+    private boolean hasPlayedDrawnCard = false;
+    private Card drawnCard;
 
     private final ArrayList<PlayerView> playerViews = new ArrayList<>();
 
@@ -36,21 +43,48 @@ public class GameController {
     public void receivePlayers(ArrayList<Player> players, String gameMode) {
         this.gameMode = gameMode;
         this.game = new Game(players, gameMode);
-        game.distributeCards();
+        game.startGame();
         java.util.ArrayList <Player> sequence = game.getSequence();
         displayCardsInContainer(sequence);
         curPlayerView.toggleCards();
         playPlayableCards();
     }
 
-    public void manageTurns(){
-        int direction = game.getDirection();
-        int turn = playerViews.indexOf(curPlayerView);
+    @FXML
+    private void initialize() {
+        drawPile.setCursor(Cursor.HAND);
+        drawPile.setOnMouseClicked(event -> drawCards());
+        passTurn.setOnAction(event -> {nextTurn(1);});
+    }
+
+    public void manageTurn(){
+
+    }
+
+
+    public void nextTurn(int multiplier){
+        hasDrawn = false;
+        hasPlayedDrawnCard = false;
+        drawnCard = null;
+        passTurn.setDisable(true);
         curPlayerView.toggleCards();
-        turn = (turn + direction + playerViews.size())%playerViews.size();
-        curPlayerView =  playerViews.get(turn);
+        game.nextTurn(multiplier);
+        Player curPlayer = game.getCurrentPlayer();
+        curPlayerView =  getPlayerViewFromPlayer(curPlayer);
+        if (curPlayerView == null) {
+            throw new IllegalStateException("PlayerView not found");
+        }
         curPlayerView.toggleCards();
         playPlayableCards();
+    }
+
+    private PlayerView getPlayerViewFromPlayer(Player player){
+        for(PlayerView playerView : playerViews){
+            if(playerView.getPlayer() == player){
+                return playerView;
+            }
+        }
+        return null;
     }
 
 
@@ -79,6 +113,15 @@ public class GameController {
         container.getChildren().add(playerView.getPlayerArea());
     }
 
+    public void playCardsAgain(){
+        Player player = curPlayerView.getPlayer();
+        player.recalculatePlayableCards(game.getTopCard(), game.getCurColor());
+        HBox hand = organizeHand(player);
+        ArrayList<Card> playableCards = player.getPlayableCards();
+
+        manageCardsState(player, hand, playableCards);
+    }
+
 
     public void playPlayableCards() {
         Player player = curPlayerView.getPlayer();
@@ -88,40 +131,94 @@ public class GameController {
         HBox hand = organizeHand(player);
         ArrayList<Card> playableCards = player.getPlayableCards();
 
-        enablePlayableCards(player, hand, playableCards);
+        manageCardsState(player, hand, playableCards);
     }
 
     public void drawCards() {
+        if (hasDrawn || hasPlayedDrawnCard) {
+            return;
+        }
+
         Player player = curPlayerView.getPlayer();
         HBox hand = curPlayerView.getHand();
         Card card = game.drawCard(player);
-        curPlayerView.initializeCards(hand, card);
-        playPlayableCards();
+        hasDrawn = true;
+
+        for (Node node : hand.getChildren()) {
+            ImageView cardView = (ImageView) node;
+            disableCard(cardView);
+        }
+        ImageView newView =  curPlayerView.initializeCards(hand, card);
+        Card newCard = (Card) newView.getUserData();
+        drawnCard = newCard;
+        player.calculatePlayableCards(game.getTopCard(), game.getCurColor());
+
+        if (player.getPlayableCards().contains(newCard)) {
+            enablePlayableCard(player, hand, newView, newCard);
+            passTurn.setDisable(false);
+        } else {
+            nextTurn(1);
+            return;
+        }
+        hand.getChildren().remove(newView);
+        hand.getChildren().add(0, newView);
     }
 
-    private void enablePlayableCards(Player player, HBox hand, ArrayList<Card> playableCards){
+
+    private void manageCardsState(Player player, HBox hand, ArrayList<Card> playableCards){
 
         for (Node node : hand.getChildren()) {
             ImageView cardView = (ImageView) node;
             Card card = (Card) cardView.getUserData();
 
             if (playableCards.contains(card)) {
-                cardView.setEffect(null);
-                cardView.setOnMouseClicked(event -> {
-                    if (event.getClickCount()==2){
-                        game.playCard(card, player);
-                        hand.getChildren().remove(cardView);
-                        discarded.setImage(cardView.getImage());
-
-                        playPlayableCards();
-                    }
-                });
+                enablePlayableCard(player, hand, cardView, card);
             }
             else {
-                cardView.setEffect(curPlayerView.getGrayEffect());
-                cardView.setOnMouseClicked(null);
+                disableCard(cardView);
             }
         }
+    }
+
+    private void enablePlayableCard(Player player, HBox hand, ImageView cardView, Card card){
+        cardView.setEffect(null);
+        cardView.setCursor(Cursor.HAND);
+
+        cardView.setOnMouseEntered(event ->
+                cardView.setEffect(new Glow(0.5))
+        );
+
+        cardView.setOnMouseExited(event ->
+                cardView.setEffect(null)
+        );
+        cardView.setOnMouseClicked(event -> {
+            if (event.getClickCount()==2){
+                game.playCard(card, player);
+                if (card == drawnCard) {
+                    hasPlayedDrawnCard = true;
+                    passTurn.setDisable(true);
+                }
+                else {
+                    passTurn.setDisable(false);
+                }
+                hand.getChildren().remove(cardView);
+                discarded.setImage(cardView.getImage());
+
+                playCardsAgain();
+
+                if (player.getPlayableCards().isEmpty()) {
+                    nextTurn(1);
+                }
+            }
+        });
+    }
+
+    private void disableCard(ImageView cardView){
+        cardView.setEffect(curPlayerView.getGrayEffect());
+        cardView.setOnMouseClicked(null);
+        cardView.setCursor(Cursor.DEFAULT);
+        cardView.setOnMouseEntered(null);
+        cardView.setOnMouseExited(null);
     }
 
     private HBox organizeHand(Player player){
