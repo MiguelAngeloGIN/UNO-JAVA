@@ -22,18 +22,28 @@
 
             <ImageView fx:id="discarded" fitHeight="300" fitWidth="175" mouseTransparent="true" preserveRatio="true" />
          </HBox>
-         <Button fx:id="passTurn" mnemonicParsing="false" text="PASS" visible="false">
-            <font>
-               <Font size="36.0" />
-            </font>
-         </Button>
       </StackPane>
       <HBox fx:id="topContainer" alignment="TOP_CENTER" prefHeight="200" spacing="150" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0" />
 
       <HBox fx:id="bottomContainer" alignment="BOTTOM_CENTER" prefHeight="200" spacing="150" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" />
 
-                  <VBox fx:id="leftContainer" alignment="CENTER_LEFT" prefWidth="200" spacing="150" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.topAnchor="0" />
+                              <VBox fx:id="leftContainer" alignment="CENTER_LEFT" prefWidth="200" spacing="150" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.topAnchor="0" />
 
       <VBox fx:id="rightContainer" alignment="CENTER_RIGHT" prefWidth="200" spacing="150" AnchorPane.bottomAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0" />
+      <Button fx:id="passTurn" layoutX="895.0" layoutY="700.0" mnemonicParsing="false" text="PASS" visible="false">
+         <font>
+            <Font size="36.0" />
+         </font>
+      </Button>
+      <ImageView fx:id="uno" fitHeight="340.0" fitWidth="500.0" layoutX="750.0" layoutY="400.0" visible="false">
+         <image>
+            <Image url="@../images/uno.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="gameOver" fitHeight="400.0" fitWidth="500.0" layoutX="710.0" layoutY="100.0" visible="false">
+         <image>
+            <Image url="@../images/gameOver.png" />
+         </image>
+      </ImageView>
    </children>
 </AnchorPane>

@@ -1,6 +1,7 @@
 package controllers;
 
 import enums.Position;
+import javafx.animation.PauseTransition;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
@@ -8,20 +9,23 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.Cursor;
 import javafx.scene.effect.Glow;
+import javafx.scene.media.AudioClip;
 
+import javafx.util.Duration;
 import models.Card;
 import models.Player;
 import models.Game;
 import views.PlayerView;
 
+
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
+import java.util.Objects;
 
 
 public class GameController {
 
     @FXML private ImageView uno;
-    @FXML private AnchorPane root;
+    @FXML private ImageView gameOver;
     @FXML private HBox topContainer;
     @FXML private HBox bottomContainer;
     @FXML private VBox leftContainer;
@@ -30,18 +34,23 @@ public class GameController {
     @FXML private ImageView drawPile;
     @FXML private Button passTurn;
 
-    private String gameMode;
     private PlayerView curPlayerView;
     private Game game;
     private boolean hasDrawn = false;
     private boolean hasPlayedDrawnCard = false;
     private Card drawnCard;
+    private final AudioClip unoSound = new AudioClip(
+            Objects.requireNonNull(getClass().getResource("/audio/uno.mp3")).toExternalForm()
+    );
+
+    private final AudioClip gameOverSound = new AudioClip(
+            Objects.requireNonNull(getClass().getResource("/audio/gameOver.mp3")).toExternalForm()
+    );
 
     private final ArrayList<PlayerView> playerViews = new ArrayList<>();
 
 
     public void receivePlayers(ArrayList<Player> players, String gameMode) {
-        this.gameMode = gameMode;
         this.game = new Game(players, gameMode);
         game.startGame();
         java.util.ArrayList <Player> sequence = game.getSequence();
@@ -57,16 +66,15 @@ public class GameController {
         passTurn.setOnAction(event -> {nextTurn(1);});
     }
 
-    public void manageTurn(){
-
-    }
-
 
     public void nextTurn(int multiplier){
+        if (game.isGameOver()) {
+            return;
+        }
         hasDrawn = false;
         hasPlayedDrawnCard = false;
         drawnCard = null;
-        passTurn.setDisable(true);
+        passTurn.setVisible(false);
         curPlayerView.toggleCards();
         game.nextTurn(multiplier);
         Player curPlayer = game.getCurrentPlayer();
@@ -78,6 +86,8 @@ public class GameController {
         playPlayableCards();
     }
 
+
+
     private PlayerView getPlayerViewFromPlayer(Player player){
         for(PlayerView playerView : playerViews){
             if(playerView.getPlayer() == player){
@@ -85,6 +95,24 @@ public class GameController {
             }
         }
         return null;
+    }
+
+    private Pane getContainerFromPlayerView(PlayerView playerView){
+        if(leftContainer.getChildren().contains(playerView.getPlayerArea())){
+            return leftContainer;
+        }
+        else if(rightContainer.getChildren().contains(playerView.getPlayerArea())){
+            return rightContainer;
+        }
+        else if(topContainer.getChildren().contains(playerView.getPlayerArea())){
+            return topContainer;
+        }
+        else if(bottomContainer.getChildren().contains(playerView.getPlayerArea())){
+            return bottomContainer;
+        }
+        else{
+            return null;
+        }
     }
 
 
@@ -135,6 +163,9 @@ public class GameController {
     }
 
     public void drawCards() {
+        if (game.isGameOver()) {
+            return;
+        }
         if (hasDrawn || hasPlayedDrawnCard) {
             return;
         }
@@ -151,17 +182,21 @@ public class GameController {
         ImageView newView =  curPlayerView.initializeCards(hand, card);
         Card newCard = (Card) newView.getUserData();
         drawnCard = newCard;
+
+        hand.getChildren().remove(newView);
+        hand.getChildren().addFirst(newView);
+
         player.calculatePlayableCards(game.getTopCard(), game.getCurColor());
 
         if (player.getPlayableCards().contains(newCard)) {
             enablePlayableCard(player, hand, newView, newCard);
-            passTurn.setDisable(false);
+            passTurn.setVisible(true);
+
         } else {
-            nextTurn(1);
-            return;
+            PauseTransition pauseTransition = new PauseTransition(Duration.seconds(1));
+            pauseTransition.setOnFinished(event -> {nextTurn(1);});
+            pauseTransition.play();
         }
-        hand.getChildren().remove(newView);
-        hand.getChildren().add(0, newView);
     }
 
 
@@ -192,26 +227,80 @@ public class GameController {
                 cardView.setEffect(null)
         );
         cardView.setOnMouseClicked(event -> {
+            if (game.isGameOver()) {
+                return;
+            }
             if (event.getClickCount()==2){
                 game.playCard(card, player);
-                if (card == drawnCard) {
-                    hasPlayedDrawnCard = true;
-                    passTurn.setDisable(true);
-                }
-                else {
-                    passTurn.setDisable(false);
-                }
                 hand.getChildren().remove(cardView);
                 discarded.setImage(cardView.getImage());
 
-                playCardsAgain();
+                if (game.checkUno()){
+                    if (game.getGameMode().equals("Normal") || playerViews.size() == 2) {
 
-                if (player.getPlayableCards().isEmpty()) {
-                    nextTurn(1);
+                    }
+                    else {
+                        removePlayerView(player);
+                        updateCurrentPlayerView();
+                    }
+
+                    passTurn.setVisible(false);
+                    uno.setVisible(true);
+                    unoSound.play();
+
+                    PauseTransition pause = new PauseTransition(Duration.seconds(1.5));
+
+                    pause.setOnFinished(event2 -> {
+                        uno.setVisible(false);
+
+                        if (game.isGameOver()) {
+                            gameOver.setVisible(true);
+                            gameOverSound.play();
+                        }
+                    });
+
+                    pause.play();
+                }
+
+                else {
+                    if (card == drawnCard) {
+                        hasPlayedDrawnCard = true;
+
+                    }
+                    passTurn.setVisible(true);
+
+                    playCardsAgain();
+
+                    if (player.getPlayableCards().isEmpty()) {
+                        nextTurn(1);
+                    }
                 }
             }
         });
     }
+
+    private void removePlayerView(Player player) {
+        PlayerView playerview = getPlayerViewFromPlayer(player);
+        Pane container = getContainerFromPlayerView(playerview);
+        container.getChildren().remove(playerview.getPlayerArea());
+        playerViews.remove(playerview);
+    }
+
+    private void updateCurrentPlayerView() {
+        hasDrawn =  false;
+        hasPlayedDrawnCard =  false;
+        drawnCard = null;
+        passTurn.setVisible(false);
+        curPlayerView = getPlayerViewFromPlayer(game.getCurrentPlayer());
+
+        if (curPlayerView == null) {
+            throw new IllegalStateException("PlayerView not found");
+        }
+
+        curPlayerView.toggleCards();
+        playPlayableCards();
+    }
+
 
     private void disableCard(ImageView cardView){
         cardView.setEffect(curPlayerView.getGrayEffect());

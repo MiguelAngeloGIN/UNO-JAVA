@@ -27,37 +27,37 @@ public class Game {
     public ArrayList<Player> getSequence() {
         return sequence;
     }
-    public int getDirection() {return direction;}
+    public String getGameMode() {return gameMode;}
     public Card getTopCard() {return topCard;}
     public Color getCurColor() {return curColor;}
     public Player getCurrentPlayer() {return currentPlayer;}
+    public boolean isGameOver() {return gameOver;}
 
 
 
     public void startGame(){
         gameOver = false;
-        currentPlayer = sequence.get(0);
+        currentPlayer = sequence.getFirst();
         distributeCards();
     }
 
 
-    public Player uno() {
-        Player winner = null;
-
+    public boolean checkUno () {
         if (!currentPlayer.hasCards()) {
-            winner = currentPlayer;
 
             if (gameMode.equals("Normal")) {
                 gameOver = true;
+
             } else if (gameMode.equals("Knockout")) {
                 if (sequence.size() == 2) {
                     gameOver = true;
                 }
                 sequence.remove(currentPlayer);
             }
+            nextTurn();
+            return true;
         }
-        nextTurn();
-        return winner;
+        return false;
     }
 
 
@@ -159,6 +159,7 @@ public class Game {
                 curPlayerPosition = 0;
             }
         } else if (direction == -1) {
+            curPlayerPosition--;
             if (curPlayerPosition < 0) {
                 curPlayerPosition = sequence.size() - 1;
 
