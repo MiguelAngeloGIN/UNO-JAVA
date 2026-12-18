@@ -30,12 +30,12 @@
       </Button>
       <ChoiceBox fx:id="gameMode" layoutX="1060.0" layoutY="349.0" prefHeight="119.0" prefWidth="458.0" />
       <ComboBox fx:id="totalPlayers" layoutX="1063.0" layoutY="532.0" prefHeight="112.0" prefWidth="462.0" />
-      <Label id="GameTypeLabel" fx:id="totalLabel" layoutX="643.0" layoutY="380.0" prefHeight="81.0" prefWidth="344.0" text="Total Players:">
+      <Label id="GameTypeLabel" fx:id="totalLabel" layoutX="658.0" layoutY="547.0" prefHeight="81.0" prefWidth="344.0" text="Total Players:">
          <font>
             <Font size="55.0" />
          </font>
       </Label>
-      <Label id="GameTypeLabel" fx:id="modeLabel" layoutX="651.0" layoutY="515.0" text="GameMode:">
+      <Label id="GameTypeLabel" fx:id="modeLabel" layoutX="681.0" layoutY="368.0" text="GameMode:">
          <font>
             <Font size="55.0" />
          </font>

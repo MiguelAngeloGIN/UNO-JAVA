@@ -65,7 +65,7 @@ public class PlayerView {
 
         organizePlayerArena();
 
-        grayEffect.setSaturation(-0.3);
+        grayEffect.setSaturation(-0.1);
     }
 
     public  Player getPlayer(){
