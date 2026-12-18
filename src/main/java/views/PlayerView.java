@@ -81,6 +81,7 @@ public class PlayerView {
     public ColorAdjust getGrayEffect() {return grayEffect;}
 
 
+
     private HBox addBackCards() {
 
         HBox backCards = new HBox();

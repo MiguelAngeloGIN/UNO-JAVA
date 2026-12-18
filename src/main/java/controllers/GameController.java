@@ -332,12 +332,13 @@ public class GameController {
         }
 
         if (game.checkUno()) {
-            if (game.getGameMode().equals("Knockout") || playerViews.size() > 2) {
+            if (game.getGameMode().equals("Knockout")) {
                 removePlayerView(player);
                 updateCurrentPlayerView();
             }
 
             passTurn.setVisible(false);
+            uno.toFront();
             uno.setVisible(true);
             unoSound.play();
 
@@ -347,6 +348,7 @@ public class GameController {
                 uno.setVisible(false);
 
                 if (game.isGameOver()) {
+                    gameOver.toFront();
                     gameOver.setVisible(true);
                     gameOverSound.play();
                 }
