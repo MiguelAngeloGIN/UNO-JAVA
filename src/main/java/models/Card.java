@@ -42,6 +42,13 @@ public abstract class Card {
         return top.value.equals(value);
     }
 
+    public boolean canPlayOnDraw(Card top) {
+        return effect != Effect.ZERO &&
+                effect != Effect.NONE &&
+                effect != Effect.WILDCARD &&
+                canPlay(top);
+    }
+
     public String message() {
         return "";
     }

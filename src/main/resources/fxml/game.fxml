@@ -11,15 +11,23 @@
 
 <AnchorPane fx:id="root" prefHeight="1080.0" prefWidth="1920.0" styleClass="anchor-pane" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.GameController">
    <children>
+      <HBox fx:id="chooseColor" layoutX="700.0" layoutY="750.0" prefHeight="100.0" prefWidth="520.0" spacing="30.0" visible="false">
+         <children>
+            <Button id="red" fx:id="red" mnemonicParsing="false" prefHeight="103.0" prefWidth="103.0" style="-fx-background-radius: 50; -fx-background-color: #f34a71;" />
+            <Button id="blue" fx:id="blue" layoutX="10.0" layoutY="10.0" mnemonicParsing="false" prefHeight="103.0" prefWidth="103.0" style="-fx-background-radius: 50; -fx-background-color: #6dbdff;" />
+            <Button id="yellow" fx:id="yellow" layoutX="143.0" layoutY="10.0" mnemonicParsing="false" prefHeight="103.0" prefWidth="103.0" style="-fx-background-radius: 50; -fx-background-color: #ffda5f;" />
+            <Button id="green" fx:id="green" layoutX="277.0" layoutY="10.0" mnemonicParsing="false" prefHeight="103.0" prefWidth="103.0" style="-fx-background-radius: 50; -fx-background-color: #37f437;" />
+         </children>
+      </HBox>
       <StackPane AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
-
+   
          <HBox alignment="CENTER" spacing="80">
             <ImageView fx:id="drawPile" fitHeight="300" fitWidth="175">
                <image>
                   <Image url="@../images/cards/back.png" />
                </image>
             </ImageView>
-
+   
             <ImageView fx:id="discarded" fitHeight="300" fitWidth="175" mouseTransparent="true" preserveRatio="true" />
          </HBox>
       </StackPane>
@@ -30,20 +38,25 @@
                               <VBox fx:id="leftContainer" alignment="CENTER_LEFT" prefWidth="200" spacing="150" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.topAnchor="0" />
 
       <VBox fx:id="rightContainer" alignment="CENTER_RIGHT" prefWidth="200" spacing="150" AnchorPane.bottomAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0" />
-      <Button fx:id="passTurn" layoutX="895.0" layoutY="700.0" mnemonicParsing="false" text="PASS" visible="false">
+      <Button fx:id="passTurn" layoutX="895.0" layoutY="300.0" mnemonicParsing="false" text="PASS" visible="false">
          <font>
             <Font size="36.0" />
          </font>
       </Button>
-      <ImageView fx:id="uno" fitHeight="340.0" fitWidth="500.0" layoutX="750.0" layoutY="400.0" visible="false">
-         <image>
-            <Image url="@../images/uno.png" />
-         </image>
-      </ImageView>
-      <ImageView fx:id="gameOver" fitHeight="400.0" fitWidth="500.0" layoutX="710.0" layoutY="100.0" visible="false">
-         <image>
-            <Image url="@../images/gameOver.png" />
-         </image>
-      </ImageView>
+      <StackPane AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" mouseTransparent="true">
+         <ImageView fx:id="uno" fitHeight="400.0" fitWidth="500.0" preserveRatio="true" visible="false">
+            <image>
+               <Image url="@../images/uno.png"/>
+            </image>
+         </ImageView>
+      </StackPane>
+
+      <StackPane AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" mouseTransparent="true">
+         <ImageView fx:id="gameOver" fitHeight="400.0" fitWidth="500.0" preserveRatio="true" visible="false">
+            <image>
+               <Image url="@../images/gameOver.png"/>
+            </image>
+         </ImageView>
+      </StackPane>
    </children>
 </AnchorPane>

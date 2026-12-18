@@ -1,5 +1,7 @@
 package controllers;
 
+import enums.Color;
+import enums.Effect;
 import enums.Position;
 import javafx.animation.PauseTransition;
 import javafx.fxml.FXML;
@@ -33,6 +35,12 @@ public class GameController {
     @FXML private ImageView discarded;
     @FXML private ImageView drawPile;
     @FXML private Button passTurn;
+    @FXML private HBox chooseColor;
+    private boolean choosingColor = false;
+    @FXML private Button red;
+    @FXML private Button blue;
+    @FXML private Button yellow;
+    @FXML private Button green;
 
     private PlayerView curPlayerView;
     private Game game;
@@ -63,12 +71,17 @@ public class GameController {
     private void initialize() {
         drawPile.setCursor(Cursor.HAND);
         drawPile.setOnMouseClicked(event -> drawCards());
-        passTurn.setOnAction(event -> {nextTurn(1);});
+        passTurn.setOnAction(event -> {nextTurn();});
+        red.setCursor(Cursor.HAND);
+        blue.setCursor(Cursor.HAND);
+        yellow.setCursor(Cursor.HAND);
+        green.setCursor(Cursor.HAND);
+
     }
 
 
-    public void nextTurn(int multiplier){
-        if (game.isGameOver()) {
+    public void nextTurn(){
+        if (game.isGameOver() || choosingColor) {
             return;
         }
         hasDrawn = false;
@@ -76,7 +89,7 @@ public class GameController {
         drawnCard = null;
         passTurn.setVisible(false);
         curPlayerView.toggleCards();
-        game.nextTurn(multiplier);
+        game.nextTurn();
         Player curPlayer = game.getCurrentPlayer();
         curPlayerView =  getPlayerViewFromPlayer(curPlayer);
         if (curPlayerView == null) {
@@ -129,6 +142,11 @@ public class GameController {
         }
     }
 
+    private void refreshAllHands() {
+        for (PlayerView playerView : playerViews) {
+            playerView.refreshHand();
+        }
+    }
 
     public void addPlayerView(Player player, Position position, Pane container) {
 
@@ -143,7 +161,13 @@ public class GameController {
 
     public void playCardsAgain(){
         Player player = curPlayerView.getPlayer();
-        player.recalculatePlayableCards(game.getTopCard(), game.getCurColor());
+        if (game.getHasToDraw() > 0) {
+            player.calculatePlayableCardsOnDraw(
+                    game.getTopCard(), game.getCurColor()
+            );
+        } else {
+            player.recalculatePlayableCards(game.getTopCard());
+        }
         HBox hand = organizeHand(player);
         ArrayList<Card> playableCards = player.getPlayableCards();
 
@@ -154,7 +178,15 @@ public class GameController {
     public void playPlayableCards() {
         Player player = curPlayerView.getPlayer();
 
-        player.calculatePlayableCards(game.getTopCard(), game.getCurColor());
+        if (game.getHasToDraw() > 0) {
+            player.calculatePlayableCardsOnDraw(
+                    game.getTopCard(), game.getCurColor()
+            );
+        } else {
+            player.calculatePlayableCards(
+                    game.getTopCard(), game.getCurColor()
+            );
+        }
 
         HBox hand = organizeHand(player);
         ArrayList<Card> playableCards = player.getPlayableCards();
@@ -163,14 +195,29 @@ public class GameController {
     }
 
     public void drawCards() {
-        if (game.isGameOver()) {
+        if (game.isGameOver() || choosingColor) {
             return;
         }
+
         if (hasDrawn || hasPlayedDrawnCard) {
             return;
         }
 
-        Player player = curPlayerView.getPlayer();
+        if (game.getHasToDraw() > 0) {
+            Player player = curPlayerView.getPlayer();
+            HBox hand = curPlayerView.getHand();
+
+            ArrayList<Card> drawnCards = game.acceptDrawPenalty(player);
+
+            for (Card card : drawnCards) {
+                curPlayerView.initializeCards(hand, card);
+            }
+
+            nextTurn();
+            return;
+        }
+
+    Player player = curPlayerView.getPlayer();
         HBox hand = curPlayerView.getHand();
         Card card = game.drawCard(player);
         hasDrawn = true;
@@ -194,7 +241,7 @@ public class GameController {
 
         } else {
             PauseTransition pauseTransition = new PauseTransition(Duration.seconds(1));
-            pauseTransition.setOnFinished(event -> {nextTurn(1);});
+            pauseTransition.setOnFinished(event -> {nextTurn();});
             pauseTransition.play();
         }
     }
@@ -215,7 +262,7 @@ public class GameController {
         }
     }
 
-    private void enablePlayableCard(Player player, HBox hand, ImageView cardView, Card card){
+    private void enablePlayableCard(Player player, HBox hand, ImageView cardView, Card card) {
         cardView.setEffect(null);
         cardView.setCursor(Cursor.HAND);
 
@@ -226,57 +273,99 @@ public class GameController {
         cardView.setOnMouseExited(event ->
                 cardView.setEffect(null)
         );
+
         cardView.setOnMouseClicked(event -> {
-            if (game.isGameOver()) {
+            if (game.isGameOver() || choosingColor) {
                 return;
             }
-            if (event.getClickCount()==2){
-                game.playCard(card, player);
-                hand.getChildren().remove(cardView);
-                discarded.setImage(cardView.getImage());
 
-                if (game.checkUno()){
-                    if (game.getGameMode().equals("Normal") || playerViews.size() == 2) {
+            if (event.getClickCount() == 2) {
+                Card penaltyCard = game.playCard(card, player);
 
-                    }
-                    else {
-                        removePlayerView(player);
-                        updateCurrentPlayerView();
-                    }
-
-                    passTurn.setVisible(false);
-                    uno.setVisible(true);
-                    unoSound.play();
-
-                    PauseTransition pause = new PauseTransition(Duration.seconds(1.5));
-
-                    pause.setOnFinished(event2 -> {
-                        uno.setVisible(false);
-
-                        if (game.isGameOver()) {
-                            gameOver.setVisible(true);
-                            gameOverSound.play();
-                        }
-                    });
-
-                    pause.play();
+                if (penaltyCard != null) {
+                    curPlayerView.initializeCards(hand, penaltyCard);
                 }
 
-                else {
-                    if (card == drawnCard) {
-                        hasPlayedDrawnCard = true;
-
-                    }
-                    passTurn.setVisible(true);
-
-                    playCardsAgain();
-
-                    if (player.getPlayableCards().isEmpty()) {
-                        nextTurn(1);
-                    }
-                }
+                applyEffect(card, () ->
+                        finishPlayingCard(card, player, hand, cardView)
+                );
             }
         });
+    }
+
+    private void applyEffect(Card card, Runnable onFinished) {
+        if (card.getEffect() == Effect.WILDCARD ||
+                card.getEffect() == Effect.DRAW4) {
+
+            choosingColor = true;
+            chooseColor.setVisible(true);
+            chooseColor.toFront();
+
+            for (Node node : chooseColor.getChildren()) {
+                Button button = (Button) node;
+
+                button.setOnAction(event -> {
+                    Color color = Color.valueOf(button.getId().toUpperCase());
+
+                    game.applyEffect(card, color);
+                    chooseColor.setVisible(false);
+                    choosingColor = false;
+
+                    onFinished.run();
+                });
+            }
+        } else {
+            game.applyEffect(card, game.getCurColor());
+            onFinished.run();
+        }
+    }
+
+    private void finishPlayingCard(Card card, Player player,
+                                   HBox hand, ImageView cardView) {
+
+        hand.getChildren().remove(cardView);
+        discarded.setImage(cardView.getImage());
+
+
+        if (card.getEffect() == Effect.ZERO) {
+            refreshAllHands();
+        }
+
+        if (game.checkUno()) {
+            if (game.getGameMode().equals("Knockout") || playerViews.size() > 2) {
+                removePlayerView(player);
+                updateCurrentPlayerView();
+            }
+
+            passTurn.setVisible(false);
+            uno.setVisible(true);
+            unoSound.play();
+
+            PauseTransition pause = new PauseTransition(Duration.seconds(1.5));
+
+            pause.setOnFinished(event2 -> {
+                uno.setVisible(false);
+
+                if (game.isGameOver()) {
+                    gameOver.setVisible(true);
+                    gameOverSound.play();
+                }
+            });
+
+            pause.play();
+
+        } else {
+            if (card == drawnCard) {
+                hasPlayedDrawnCard = true;
+            }
+
+            passTurn.setVisible(true);
+            playCardsAgain();
+
+            if (player.getPlayableCards().isEmpty()) {
+                nextTurn();
+            }
+        }
     }
 
     private void removePlayerView(Player player) {

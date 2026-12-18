@@ -7,7 +7,7 @@ import models.Card;
 public class Zero extends Card {
 
     public Zero(Color color) {
-        super(color, "0", Effect.NONE);
+        super(color, "0", Effect.ZERO);
     }
 
     @Override

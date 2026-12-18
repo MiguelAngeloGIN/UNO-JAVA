@@ -4,6 +4,7 @@ package models;
 import java.util.ArrayList;
 
 import enums.Color;
+import enums.Effect;
 
 public class Game {
     private ArrayList<Player> sequence = new ArrayList<Player>();
@@ -15,6 +16,7 @@ public class Game {
     private  int direction=1;
     private boolean gameOver = true;
     private int hasToDraw = 0;
+    private int skipCount = 0;
 
 
     private final Deck deck = new Deck();
@@ -32,6 +34,9 @@ public class Game {
     public Color getCurColor() {return curColor;}
     public Player getCurrentPlayer() {return currentPlayer;}
     public boolean isGameOver() {return gameOver;}
+    public int getHasToDraw() {
+        return hasToDraw;
+    }
 
 
 
@@ -54,7 +59,9 @@ public class Game {
                 }
                 sequence.remove(currentPlayer);
             }
-            nextTurn();
+            if (!gameOver) {
+                nextTurnUno();
+            }
             return true;
         }
         return false;
@@ -70,12 +77,31 @@ public class Game {
         }
     }
 
+    public ArrayList<Card> acceptDrawPenalty(Player player) {
+        ArrayList<Card> drawnCards = new ArrayList<>();
 
-    public void playCard(Card card, Player player){
+        for (int i = 0; i < hasToDraw; i++) {
+            drawnCards.add(drawCard(player));
+        }
+
+        hasToDraw = 0;
+        return drawnCards;
+    }
+
+    public Card playCard(Card card, Player player) {
         player.removeCard(card);
+
+        Card penaltyCard = null;
+
+        if (!player.hasCards() && card.getEffect() != Effect.NONE) {
+            penaltyCard = drawCard(player);
+        }
+
         deck.pushCard(card);
         topCard = card;
         curColor = card.getColor();
+
+        return penaltyCard;
     }
 
     public Card drawCard(Player player){
@@ -84,17 +110,43 @@ public class Game {
         return card;
     }
 
+    public void applyEffect(Card card, Color chosenColor){
+        switch (card.getEffect()) {
+            case WILDCARD -> {
+                onColorEffect(chosenColor);
+            }
+            case DRAW4 -> {
+                onColorEffect(chosenColor);
+                onDrawEffect(card);
+            }
+            case DRAW2 -> {
+                onDrawEffect(card);
+            }
+            case SKIP ->  {
+                onTurnEffect(card);
+                onDrawEffect(card);
+            }
+            case ZERO, REVERSE ->  {
+                onTurnEffect(card);
+            }
+        }
+    }
 
 
-    public void turnEffect(Card card){
+
+    private void onTurnEffect(Card card){
         switch (card.getEffect()) {
             case SKIP -> {
-                nextTurn(2);
+                skipCount++;
             }
             case REVERSE -> {
                 direction *= -1;
-                nextTurn(1);
+
+                if (sequence.size() == 2) {
+                    skipCount++;
+                }
             }
+
             case ZERO -> {
                 ArrayList<ArrayList<Card>> temp = new ArrayList<>();
 
@@ -103,30 +155,31 @@ public class Game {
                     player.clearCards();
                 }
 
-                for (int i = temp.size()-1; i >= 0 ; i--) {
+                for (int i = 0; i < sequence.size(); i++) {
                     Player player = sequence.get(i);
-                    for (Card c : temp.get((i-1 + temp.size())%temp.size())) {
+
+                    int previous = Math.floorMod(
+                            i - direction, sequence.size()
+                    );
+
+                    for (Card c : temp.get(previous)) {
                         player.addCard(c);
                     }
                 }
-                nextTurn(1);
             }
 
         }
     }
 
-    public void colorEffect(Color chosenColor){
+    private void onColorEffect(Color chosenColor){
         curColor = chosenColor;
     }
 
 
-    public void onDrawEffect(Card card){
+    private void onDrawEffect(Card card){
         switch(card.getEffect()){
             case SKIP -> {
                 hasToDraw = 0;
-            }
-            case REVERSE -> {
-
             }
             case DRAW2 -> {
                 hasToDraw += 2;
@@ -138,22 +191,27 @@ public class Game {
     }
 
 
-    public void nextTurn(int multiplier){
+    public void nextTurn(){
         if (currentPlayer == null)  {
-            currentPlayer = sequence.get(0);
+            currentPlayer = sequence.getFirst();
             curPlayerPosition = 0;
 
 
         }
         else{
-            int next = curPlayerPosition + direction * multiplier;
+            int steps = 1 + skipCount;
+            if (sequence.size() == 2 && skipCount > 0) {
+                steps = 0;
+            }
+            int next = curPlayerPosition + direction * steps;
             curPlayerPosition = (next + sequence.size()) % sequence.size();
             currentPlayer = sequence.get(curPlayerPosition);
+            skipCount = 0;
 
         }
     }
 
-    public void nextTurn() { // for when a player is removed (uno)
+    public void nextTurnUno() { // for when a player is removed (uno)
         if (direction == 1) {
             if (curPlayerPosition > sequence.size()-1) {
                 curPlayerPosition = 0;

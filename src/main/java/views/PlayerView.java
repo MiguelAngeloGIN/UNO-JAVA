@@ -65,7 +65,7 @@ public class PlayerView {
 
         organizePlayerArena();
 
-        grayEffect.setSaturation(-1);
+        grayEffect.setSaturation(-0.3);
     }
 
     public  Player getPlayer(){
@@ -169,6 +169,15 @@ public class PlayerView {
             case BOTTOM -> playerArea.setRotate(0);
         }
     }
+
+    public void refreshHand() {
+        hand.getChildren().clear();
+
+        for (Card card : player.getCards()) {
+            initializeCards(hand, card);
+        }
+    }
+
 
     public void toggleCards(){
         if(backCards.isVisible()){
